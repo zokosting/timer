@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>¡Hola, tú!</title>
   <style>
-    /* OPTIMIZACIÓN: Reseteo rápido y fuentes del sistema (0ms de carga) */
     html, body {
       margin: 0;
       padding: 0;
@@ -17,7 +16,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      user-select: none; /* Evita selección de texto accidental */
+      user-select: none;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -75,7 +74,9 @@
       position: relative;
       transition: width .3s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 2;
-      will-change: width; /* OPTIMIZACIÓN: Acelera la animación por hardware */
+      will-change: width;
+      min-width: 44px; 
+      max-width: calc(100% - 20px);
     }
 
     .fill::after {
@@ -90,20 +91,19 @@
       border-radius: 50%;
       box-shadow: 0 0 0 16px rgba(123, 44, 191, 0.35);
       z-index: 4;
-      will-change: transform; /* OPTIMIZACIÓN */
+      will-change: transform;
     }
 
     .red-line {
       position: absolute;
       bottom: -14px;
-      width: 30px;
       height: 4px;
       background-color: #C9526F;
       border-radius: 2px;
       z-index: 3;
-      transform: translateX(-50%);
+      right: 0; 
+      will-change: left;
       transition: left .3s cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: left; /* OPTIMIZACIÓN */
     }
 
     .value {
