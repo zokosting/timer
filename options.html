@@ -1,39 +1,23 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.6">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 22.0px 'Helvetica Neue'; -webkit-text-stroke: #000000}
-    span.s1 {font-kerning: none}
+  <meta charset="utf-8">
+  <title>Opciones - Progreso del Tiempo</title>
+  <style>
+    body{font-family:system-ui,sans-serif;padding:20px;max-width:420px;margin:0;color:#111}
+    label{display:block;font-weight:600;margin-bottom:8px}
+    input[type="text"]{width:100%;padding:8px 10px;font-size:15px;box-sizing:border-box;margin-bottom:12px}
+    button{padding:8px 14px;font-size:14px;cursor:pointer}
+    #status{margin-left:10px;font-size:13px;color:#038C7F}
   </style>
 </head>
 <body>
-<p class="p1"><span class="s1"><b>&lt;!doctype html&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;html lang="es"&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;head&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;meta charset="utf-8"&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;title&gt;Opciones - Progreso del Tiempo&lt;/title&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;style&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>body{font-family:system-ui,sans-serif;padding:20px;max-width:420px;margin:0;color:#111}</b></span></p>
-<p class="p1"><span class="s1"><b>label{display:block;font-weight:600;margin-bottom:8px}</b></span></p>
-<p class="p1"><span class="s1"><b>input[type="text"]{width:100%;padding:8px 10px;font-size:15px;box-sizing:border-box;margin-bottom:12px}</b></span></p>
-<p class="p1"><span class="s1"><b>button{padding:8px 14px;font-size:14px;cursor:pointer}</b></span></p>
-<p class="p1"><span class="s1"><b>#status{margin-left:10px;font-size:13px;color:#038C7F}</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;/style&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;/head&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;body&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;form id="optForm"&gt;</b></span></p>
-<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;label for="nameInput"&gt;Nombre para el saludo&lt;/label&gt;</b></span></p>
-<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;input id="nameInput" type="text" maxlength="60" placeholder="Ángel"&gt;</b></span></p>
-<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;button type="submit"&gt;Guardar&lt;/button&gt;</b></span></p>
-<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;span id="status"&gt;&lt;/span&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;/form&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;script src="options.js"&gt;&lt;/script&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;/body&gt;</b></span></p>
-<p class="p1"><span class="s1"><b>&lt;/html&gt;</b></span></p>
+  <form id="optForm">
+    <label for="nameInput">Nombre para el saludo</label>
+    <input id="nameInput" type="text" maxlength="60" placeholder="Ángel">
+    <button type="submit">Guardar</button>
+    <span id="status"></span>
+  </form>
+  <script src="options.js"></script>
 </body>
 </html>
