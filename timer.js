@@ -1,6 +1,6 @@
 (function(){
   const storage = (typeof browser !== 'undefined' && browser.storage) ? browser.storage.local : chrome.storage.local;
-  const DEFAULT_NAME = 'Ángel';
+  const DEFAULT_NAME = 'tú';
 
   function applyTitle(name) {
     const clean = (name || '').trim() || DEFAULT_NAME;
@@ -15,7 +15,6 @@
     }
   }
 
-  // OPTIMIZACIÓN: Solo añadimos el listener si realmente existe el objeto
   if (typeof browser !== 'undefined' && browser.storage && browser.storage.onChanged) {
     browser.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changes.userName) applyTitle(changes.userName.newValue);
@@ -28,7 +27,6 @@
 
   loadName();
 
-  // Cacheamos los elementos del DOM una sola vez (Vital para el rendimiento)
   const el = {
     yearLabel: document.getElementById('yearLabel'),
     monthLabel: document.getElementById('monthLabel'),
@@ -94,13 +92,23 @@
     el.weekPct.textContent = fmt(pw) + ' de la semana';
     el.lifePct.textContent = fmt(pl);
 
-    // Líneas rojas
-    el.dayRedLine.style.left = (22 / 24 * 100) + '%';
-    el.weekRedLine.style.left = (6 / 7 * 100) + '%';
-    el.monthRedLine.style.left = (24 / new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() * 100) + '%';
-    el.yearRedLine.style.left = (11 / 12 * 100) + '%';
+    // --- CÁLCULO DE LAS LÍNEAS ROJAS ---
+    // 1. Día: A partir de las 22:00
+    const dayRedPct = (22 / 24) * 100;
+    // 2. Semana: A partir del domingo (6 días transcurridos de 7)
+    const weekRedPct = (6 / 7) * 100;
+    // 3. Mes: A partir del día 25 (24 días completos)
+    const daysInMonth = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate();
+    const monthRedPct = (24 / daysInMonth) * 100;
+    // 4. Año: A partir de Diciembre (11 meses transcurridos de 12)
+    const yearRedPct = (11 / 12) * 100;
 
-    // OPTIMIZACIÓN: setTimeout se alinea al segundo exacto para no consumir CPU de más
+    // JS solo define dónde empieza la línea, el CSS se encarga de estirarla hasta el final (right: 0)
+    el.dayRedLine.style.left = dayRedPct + '%';
+    el.weekRedLine.style.left = weekRedPct + '%';
+    el.monthRedLine.style.left = monthRedPct + '%';
+    el.yearRedLine.style.left = yearRedPct + '%';
+
     setTimeout(tick, 1000 - n.getMilliseconds());
   }
   tick();

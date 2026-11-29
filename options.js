@@ -2,7 +2,7 @@
   const input = document.getElementById('nameInput');
   const form = document.getElementById('optForm');
   const status = document.getElementById('status');
-  const DEFAULT_NAME = 'Ángel';
+  const DEFAULT_NAME = 'tú';
 
   function getStorage() {
     return (typeof browser !== 'undefined' && browser.storage) ? browser.storage.local : chrome.storage.local;
