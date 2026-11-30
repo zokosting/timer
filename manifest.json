@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Progreso del Tiempo (4000 semanas)",
-  "version": "1.1",
+  "version": "1.5",
   "description": "Barras de progreso de día, semana, mes, año y vida en nueva pestaña.",
   "permissions": ["storage"],
   "chrome_url_overrides": {

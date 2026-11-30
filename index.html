@@ -1,0 +1,303 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    body {background-color: #dfe7f1}
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 26.0px 'Helvetica Neue'; color: #0b0d18; -webkit-text-stroke: #0b0d18}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 26.0px 'Helvetica Neue'; color: #0b0d18; -webkit-text-stroke: #0b0d18; min-height: 32.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 26.0px 'Lucida Grande'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1"><b>&lt;!doctype html&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;html lang="es"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;head&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;meta charset="utf-8"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;meta name="color-scheme" content="light dark"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;meta name="theme-color" content="#eaf0f6"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;title&gt;¡Hola!&lt;/title&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b>&lt;script&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>// Se ejecuta ANTES de cualquier pintado: evita el flash de tema.</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>(function () {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var d = new Date(), h = d.getHours(), m = d.getMinutes();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>if (h &gt;= 20 || h &lt; 8 || (h === 8 &amp;&amp; m &lt; 45)) {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>document.documentElement.classList.add('dark');</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>})();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;/script&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b>&lt;style&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>:root {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--bg-color: #eaf0f6;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--text-color: #0b132b;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--bar-bg: #ddd;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--pct-color: #64748b;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>:root.dark {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--bg-color: #0b0f19;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--text-color: #ffffff;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--bar-bg: #21262d;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>--pct-color: #8b949e;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>html, body {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>margin: 0; padding: 0; width: 100%; height: 100%;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>background: var(--bg-color); color: var(--text-color);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>display: flex; align-items: center; justify-content: center;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>user-select: none;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>-webkit-font-smoothing: antialiased;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>transition: background-color .5s ease, color .5s ease;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.grid {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>display: grid;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>grid-template-columns: repeat(2, 1fr);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>gap: 20px 30px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>padding: 20px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>width: 100%; height: 95%;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>box-sizing: border-box;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.cell, .single-cell {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>display: flex; flex-direction: column;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>align-items: center; justify-content: center;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>gap: 12px; padding: 10px; box-sizing: border-box;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.single-cell { grid-column: 1 / 3; }</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.label {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>font-size: 26px; font-weight: 600;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>letter-spacing: -.75px; text-transform: capitalize;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.bar-wrapper {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>width: 90%; position: relative; margin-bottom: 24px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.cell:nth-child(1) .bar-wrapper,</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.cell:nth-child(3) .bar-wrapper { width: 85%; margin-left: 10%; margin-right: 5%; }</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.cell:nth-child(2) .bar-wrapper,</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.cell:nth-child(4) .bar-wrapper { width: 85%; margin-left:<span class="Apple-converted-space">  </span>5%; margin-right: 10%; }</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.bar {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>width: 100%; height: 36px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>background: var(--bar-bg); border-radius: 999px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>position: relative;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>transition: background-color .5s ease;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.fill {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>height: 100%; width: 0;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>background: linear-gradient(90deg, #00b4d8, #0077b6);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>border-radius: 999px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>position: relative; z-index: 2;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>will-change: width;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>min-width: 44px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>max-width: calc(100% - 20px);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>/* Transiciones SOLO después del primer pintado </b></span><span class="s2"><b>→</b></span><span class="s1"><b> sin animación inicial fea */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>body.loaded .fill { transition: width .3s cubic-bezier(.4,0,.2,1); }</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.fill::after {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>content: '';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>position: absolute; right: 8px; top: 50%; transform: translateY(-50%);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>width: 20px; height: 20px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>background: #7b2cbf; border-radius: 50%;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>box-shadow: 0 0 0 16px rgba(123,44,191,.35);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>z-index: 4;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.red-line {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>position: absolute; bottom: -14px; height: 4px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>background: #C9526F; border-radius: 2px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>z-index: 3; right: 0;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>will-change: left;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>body.loaded .red-line { transition: left .3s cubic-bezier(.4,0,.2,1); }</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.value {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>font-size: 16px; font-weight: 400; color: var(--pct-color);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>transition: color .5s ease;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.edit {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>position: fixed; bottom: 10px; right: 14px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>font: inherit; font-size: 12px;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>color: var(--pct-color); opacity: .5;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>background: none; border: 0; cursor: pointer;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>.edit:hover { opacity: 1; }</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>@media (prefers-reduced-motion: reduce) {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>html, body, .bar, .value,</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>body.loaded .fill, body.loaded .red-line { transition: none !important; }</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;/style&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;/head&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;body&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;div class="grid"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div class="cell"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="label" id="weekLabel"&gt;—&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="bar-wrapper"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="bar"&gt;&lt;div class="fill" id="weekFill"&gt;&lt;/div&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="red-line" id="weekRedLine"&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="value" id="weekPct"&gt;0% de la semana&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div class="cell"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="label" id="dayLabel"&gt;—&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="bar-wrapper"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="bar"&gt;&lt;div class="fill" id="dayFill"&gt;&lt;/div&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="red-line" id="dayRedLine"&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="value" id="dayPct"&gt;0% del día&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div class="cell"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="label" id="monthLabel"&gt;—&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="bar-wrapper"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="bar"&gt;&lt;div class="fill" id="monthFill"&gt;&lt;/div&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="red-line" id="monthRedLine"&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="value" id="monthPct"&gt;0% del mes&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div class="cell"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="label" id="yearLabel"&gt;—&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="bar-wrapper"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="bar"&gt;&lt;div class="fill" id="yearFill"&gt;&lt;/div&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="red-line" id="yearRedLine"&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="value" id="yearPct"&gt;0% del año&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div class="single-cell"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="label" id="lifeLabel"&gt;4000 semanas&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="bar-wrapper"&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;div class="bar"&gt;&lt;div class="fill" id="lifeFill"&gt;&lt;/div&gt;&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="value" id="lifePct"&gt;0%&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/div&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;/div&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b>&lt;button class="edit" id="editName" type="button"&gt;editar nombre&lt;/button&gt;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b>&lt;script&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>(function () {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>'use strict';</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>/* ---------- Nombre (equivalente a options.html) ---------- */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var DEFAULT_NAME = 'tú';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var STORE_KEY<span class="Apple-converted-space">    </span>= 'userName';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>function readName()<span class="Apple-converted-space">  </span>{ try { return localStorage.getItem(STORE_KEY) || DEFAULT_NAME; } catch (e) { return DEFAULT_NAME; } }</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>function writeName(v){ try { localStorage.setItem(STORE_KEY, v); } catch (e) {} }</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>function applyTitle(name) {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var clean = (name || '').trim() || DEFAULT_NAME;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>document.title = '¡Hola, ' + clean + '!';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>applyTitle(readName());</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>document.getElementById('editName').addEventListener('click', function () {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var v = prompt('Tu nombre:', readName());</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>if (v === null) return;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var clean = v.trim() || DEFAULT_NAME;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>writeName(clean);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>applyTitle(clean);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>});</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>/* ---------- Cálculo de progreso ---------- */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var $ = function (id) { return document.getElementById(id); };</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var el = {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>yearLabel:<span class="Apple-converted-space">  </span>$('yearLabel'),<span class="Apple-converted-space">  </span>monthLabel: $('monthLabel'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>dayLabel: <span class="Apple-converted-space">  </span>$('dayLabel'), <span class="Apple-converted-space">  </span>weekLabel:<span class="Apple-converted-space">  </span>$('weekLabel'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>lifeLabel:<span class="Apple-converted-space">  </span>$('lifeLabel'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>yearFill: <span class="Apple-converted-space">  </span>$('yearFill'), <span class="Apple-converted-space">  </span>monthFill:<span class="Apple-converted-space">  </span>$('monthFill'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>dayFill:<span class="Apple-converted-space">    </span>$('dayFill'),<span class="Apple-converted-space">    </span>weekFill: <span class="Apple-converted-space">  </span>$('weekFill'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>lifeFill: <span class="Apple-converted-space">  </span>$('lifeFill'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>yearPct:<span class="Apple-converted-space">    </span>$('yearPct'),<span class="Apple-converted-space">    </span>monthPct: <span class="Apple-converted-space">  </span>$('monthPct'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>dayPct: <span class="Apple-converted-space">    </span>$('dayPct'), <span class="Apple-converted-space">    </span>weekPct:<span class="Apple-converted-space">    </span>$('weekPct'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>lifePct:<span class="Apple-converted-space">    </span>$('lifePct'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>yearRedLine:<span class="Apple-converted-space">  </span>$('yearRedLine'),<span class="Apple-converted-space">  </span>monthRedLine: $('monthRedLine'),</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>dayRedLine: <span class="Apple-converted-space">  </span>$('dayRedLine'), <span class="Apple-converted-space">  </span>weekRedLine:<span class="Apple-converted-space">  </span>$('weekRedLine')</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>};</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var DAY<span class="Apple-converted-space">      </span>= 86400000;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var birth<span class="Apple-converted-space">    </span>= new Date('1980-09-11T00:00:00Z').getTime();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var endLife<span class="Apple-converted-space">  </span>= birth + 4000 * 7 * DAY;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>function pct(s, e, n) {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>if (n &lt;= s) return 0;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>if (n &gt;= e) return 1;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>return (n - s) / (e - s);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>function fmt(n) { return (n * 100).toFixed(2) + '%'; }</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>var firstTick = true;</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>function tick() {</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var n <span class="Apple-converted-space">  </span>= new Date();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var ms<span class="Apple-converted-space">  </span>= n.getTime();</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>/* Tema por hora (igual que el original) */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var h = n.getHours(), mi = n.getMinutes();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>document.documentElement.classList.toggle(</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>'dark',</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">      </span>h &gt;= 20 || h &lt; 8 || (h === 8 &amp;&amp; mi &lt; 45)</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>);</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>/* Etiquetas */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.yearLabel.textContent<span class="Apple-converted-space">  </span>= n.getFullYear();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.monthLabel.textContent = n.toLocaleDateString('es-ES', { month: 'long' });</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.dayLabel.textContent <span class="Apple-converted-space">  </span>= n.getDate();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.weekLabel.textContent<span class="Apple-converted-space">  </span>= n.toLocaleDateString('es-ES', { weekday: 'long' });</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>/* Inicio de semana (lunes) */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var startWeek = new Date(n);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>startWeek.setHours(0, 0, 0, 0);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>startWeek.setDate(n.getDate() - ((n.getDay() + 6) % 7));</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var sDay <span class="Apple-converted-space">      </span>= new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var sMonth <span class="Apple-converted-space">    </span>= new Date(n.getFullYear(), n.getMonth(), 1).getTime();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var sNextMonth = new Date(n.getFullYear(), n.getMonth() + 1, 1).getTime();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var sYear<span class="Apple-converted-space">      </span>= new Date(n.getFullYear(), 0, 1).getTime();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var sNextYear<span class="Apple-converted-space">  </span>= new Date(n.getFullYear() + 1, 0, 1).getTime();</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var pw = pct(startWeek.getTime(), startWeek.getTime() + 7 * DAY, ms);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var pd = pct(sDay, sDay + DAY, ms);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var pm = pct(sMonth, sNextMonth, ms);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var py = pct(sYear, sNextYear, ms);</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var pl = pct(birth, endLife, ms);</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.weekFill.style.width<span class="Apple-converted-space">  </span>= (pw * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.dayFill.style.width <span class="Apple-converted-space">  </span>= (pd * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.monthFill.style.width = (pm * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.yearFill.style.width<span class="Apple-converted-space">  </span>= (py * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.lifeFill.style.width<span class="Apple-converted-space">  </span>= (pl * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.weekPct.textContent<span class="Apple-converted-space">  </span>= fmt(pw) + ' de la semana';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.dayPct.textContent <span class="Apple-converted-space">  </span>= fmt(pd) + ' del día';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.monthPct.textContent = fmt(pm) + ' del mes';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.yearPct.textContent<span class="Apple-converted-space">  </span>= fmt(py) + ' del año';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.lifePct.textContent<span class="Apple-converted-space">  </span>= fmt(pl);</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>/* Líneas rojas de referencia */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>var daysInMonth = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.dayRedLine.style.left <span class="Apple-converted-space">  </span>= (22 / 24 * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.weekRedLine.style.left<span class="Apple-converted-space">  </span>= (6<span class="Apple-converted-space">  </span>/<span class="Apple-converted-space">  </span>7 * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.monthRedLine.style.left = (24 / daysInMonth * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>el.yearRedLine.style.left<span class="Apple-converted-space">  </span>= (11 / 12 * 100).toFixed(2) + '%';</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>/* Activar transiciones sólo tras el primer pintado */</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>if (firstTick) { document.body.classList.add('loaded'); firstTick = false; }</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">    </span>setTimeout(tick, 1000 - n.getMilliseconds());</b><b></b></span></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>}</b><b></b></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><b><span class="Apple-converted-space">  </span>tick();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>})();</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;/script&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;/body&gt;</b><b></b></span></p>
+<p class="p1"><span class="s1"><b>&lt;/html&gt;</b><b></b></span></p>
+</body>
+</html>
