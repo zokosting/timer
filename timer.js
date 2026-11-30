@@ -61,6 +61,16 @@
 
   function tick(){
     const n = new Date(), ms = n.getTime();
+
+    const hour = n.getHours();
+    const minute = n.getMinutes();
+    
+    if (hour >= 20 || hour < 8 || (hour === 8 && minute < 45)) {
+      document.body.classList.add('dark-theme');
+    } else {
+      document.body.classList.remove('dark-theme');
+    }
+
     el.yearLabel.textContent = n.getFullYear();
     el.monthLabel.textContent = n.toLocaleDateString('es-ES', { month: 'long' });
     el.dayLabel.textContent = n.getDate();
@@ -92,18 +102,12 @@
     el.weekPct.textContent = fmt(pw) + ' de la semana';
     el.lifePct.textContent = fmt(pl);
 
-    // --- CÁLCULO DE LAS LÍNEAS ROJAS ---
-    // 1. Día: A partir de las 22:00
     const dayRedPct = (22 / 24) * 100;
-    // 2. Semana: A partir del domingo (6 días transcurridos de 7)
     const weekRedPct = (6 / 7) * 100;
-    // 3. Mes: A partir del día 25 (24 días completos)
     const daysInMonth = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate();
     const monthRedPct = (24 / daysInMonth) * 100;
-    // 4. Año: A partir de Diciembre (11 meses transcurridos de 12)
     const yearRedPct = (11 / 12) * 100;
 
-    // JS solo define dónde empieza la línea, el CSS se encarga de estirarla hasta el final (right: 0)
     el.dayRedLine.style.left = dayRedPct + '%';
     el.weekRedLine.style.left = weekRedPct + '%';
     el.monthRedLine.style.left = monthRedPct + '%';

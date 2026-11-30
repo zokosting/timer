@@ -5,19 +5,34 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>¡Hola, tú!</title>
   <style>
+    :root {
+      --bg-color: #eaf0f6;
+      --text-color: #0b132b;
+      --bar-bg: #ddd;
+      --pct-color: #64748b;
+    }
+
+    body.dark-theme {
+      --bg-color: #0b0f19;   
+      --text-color: #ffffff; 
+      --bar-bg: #21262d;     
+      --pct-color: #8b949e;  
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #eaf0f6;
+      background-color: var(--bg-color);
       font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
-      color: #0b132b;
+      color: var(--text-color);
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.5s ease;
     }
 
     .grid {
@@ -61,9 +76,10 @@
     .bar {
       width: 100%;
       height: 36px;
-      background-color: #ddd;
+      background-color: var(--bar-bg);
       border-radius: 999px;
       position: relative;
+      transition: background-color 0.5s ease;
     }
 
     .fill {
@@ -98,7 +114,7 @@
       position: absolute;
       bottom: -14px;
       height: 4px;
-      background-color: #C9526F;
+      background-color: #C9526F; 
       border-radius: 2px;
       z-index: 3;
       right: 0; 
@@ -108,12 +124,13 @@
 
     .value {
       font-size: 16px;
-      color: #64748b;
-      font-weight: 400;
+      color: var(--pct-color);
+      font-weight: 400; 
+      transition: color 0.5s ease;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fill, .red-line { transition: none; }
+      .fill, .red-line, html, body, .bar, .value { transition: none; }
     }
   </style>
 </head>
