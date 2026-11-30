@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>¡Hola, tú!</title>
+  <style>
+    :root {
+      --bg-color: #eaf0f6;
+      --text-color: #0b132b;
+      --bar-bg: #ddd;
+      --pct-color: #64748b;
+    }
+
+    body.dark-theme {
+      --bg-color: #0b0f19;
+      --text-color: #ffffff;
+      --bar-bg: #21262d;
+      --pct-color: #8b949e;
+    }
+
+    body.dark-theme .fill {
+      background: #00b4d8;
+    }
+
+    body.dark-theme .fill::after {
+      background-color: #ffffff;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto auto;
+      gap: 20px 30px;
+      padding: 20px;
+      width: 100%;
+      height: 95%;
+      box-sizing: border-box;
+    }
+
+    .cell, .single-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .single-cell {
+      grid-column: 1/3;
+    }
+
+    .label {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.75px;
+      text-transform: capitalize;
+    }
+
+    .bar-wrapper {
+      width: 90%;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .cell:nth-child(1) .bar-wrapper,
+    .cell:nth-child(3) .bar-wrapper {
+      width: 85%;
+      margin-left: 10%;
+      margin-right: 5%;
+    }
+
+    .cell:nth-child(2) .bar-wrapper,
+    .cell:nth-child(4) .bar-wrapper {
+      width: 85%;
+      margin-left: 5%;
+      margin-right: 10%;
+    }
+
+    .bar {
+      width: 100%;
+      height: 36px;
+      background-color: var(--bar-bg);
+      border-radius: 999px;
+      position: relative;
+      transition: background-color 0.5s ease;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #00b4d8, #0077b6);
+      border-radius: 999px;
+      position: relative;
+      transition: width .3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+      will-change: width;
+      min-width: 44px; 
+      max-width: calc(100% - 20px);
+    }
+
+    .fill::after {
+      content: '';
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background-color: #7b2cbf;
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px rgba(123, 44, 191, 0.35);
+      z-index: 4;
+      will-change: transform;
+    }
+
+    .red-line {
+      position: absolute;
+      bottom: -14px;
+      height: 4px;
+      background-color: #C9526F;
+      border-radius: 2px;
+      z-index: 3;
+      right: 0; 
+      will-change: left;
+      transition: left .3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .value {
+      font-size: 16px;
+      color: var(--pct-color);
+      font-weight: 400;
+      transition: color 0.5s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fill, .red-line, html, body, .bar, .value { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="cell">
+      <div class="label" id="weekLabel"></div>
+      <div class="bar-wrapper">
+        <div class="bar"><div class="fill" id="weekFill"></div></div>
+        <div class="red-line" id="weekRedLine"></div>
+      </div>
+      <div class="value" id="weekPct">0% de la semana</div>
+    </div>
+    <div class="cell">
+      <div class="label" id="dayLabel"></div>
+      <div class="bar-wrapper">
+        <div class="bar"><div class="fill" id="dayFill"></div></div>
+        <div class="red-line" id="dayRedLine"></div>
+      </div>
+      <div class="value" id="dayPct">0% del día</div>
+    </div>
+    <div class="cell">
+      <div class="label" id="monthLabel"></div>
+      <div class="bar-wrapper">
+        <div class="bar"><div class="fill" id="monthFill"></div></div>
+        <div class="red-line" id="monthRedLine"></div>
+      </div>
+      <div class="value" id="monthPct">0% del mes</div>
+    </div>
+    <div class="cell">
+      <div class="label" id="yearLabel"></div>
+      <div class="bar-wrapper">
+        <div class="bar"><div class="fill" id="yearFill"></div></div>
+        <div class="red-line" id="yearRedLine"></div>
+      </div>
+      <div class="value" id="yearPct">0% del año</div>
+    </div>
+    <div class="single-cell">
+      <div class="label" id="lifeLabel">4000 semanas</div>
+      <div class="bar-wrapper">
+        <div class="bar"><div class="fill" id="lifeFill"></div></div>
+      </div>
+      <div class="value" id="lifePct">0%</div>
+    </div>
+  </div>
+  <script src="timer.js"></script>
+</body>
+</html>
