@@ -84,6 +84,11 @@
 
   const pct     = (s, e, n) => Math.max(0, Math.min(1, (n - s) / (e - s)));
   const fmt     = n => (n * 100).toFixed(2) + '%';
+  // Ancho exacto del relleno (sin mínimos ni máximos) y borde redondeado solo al final
+  const setFill = (node, p) => {
+    node.style.width = (p * 100).toFixed(2) + '%';
+    node.classList.toggle('full', p >= 0.98);
+  };
   const sDay      = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const sMonth    = d => new Date(d.getFullYear(), d.getMonth(), 1);
   const sNextMonth= d => new Date(d.getFullYear(), d.getMonth() + 1, 1);
@@ -93,12 +98,12 @@
   function updateLife(ms) {
     if (birthMs !== null && endLifeMs !== null) {
       const pl = pct(birthMs, endLifeMs, ms);
-      el.lifeFill.style.width = (pl * 100).toFixed(2) + '%';
+      setFill(el.lifeFill, pl);
       el.lifeFill.classList.remove('inactive');
       el.lifePct.textContent  = fmt(pl);
       el.lifeLabel.textContent = '4000 semanas';
     } else {
-      el.lifeFill.style.width = '0%';
+      setFill(el.lifeFill, 0);
       el.lifeFill.classList.add('inactive');
       el.lifePct.textContent  = 'Configura la fecha de nacimiento';
       el.lifeLabel.textContent = '4000 semanas';
@@ -122,21 +127,31 @@
     el.dayLabel.textContent   = n.getDate();
     el.weekLabel.textContent  = n.toLocaleDateString('es-ES', { weekday: 'long' });
 
+    const y = n.getFullYear(), mo = n.getMonth(), d = n.getDate();
+    const at = (yy, mm, dd, hh = 0) => new Date(yy, mm, dd, hh).getTime();
+
+    // Semana (lunes a domingo)
     const startWeek = new Date(n);
     startWeek.setHours(0, 0, 0, 0);
-    startWeek.setDate(n.getDate() - ((n.getDay() + 6) % 7));
-    const endWeek = new Date(startWeek);
-    endWeek.setDate(startWeek.getDate() + 7);
+    startWeek.setDate(d - ((n.getDay() + 6) % 7));
+    const wS = startWeek.getTime();
+    const wE = at(startWeek.getFullYear(), startWeek.getMonth(), startWeek.getDate() + 7);
+    const wR = at(startWeek.getFullYear(), startWeek.getMonth(), startWeek.getDate() + 6); // domingo 00:00
 
-    const pw = pct(startWeek.getTime(), endWeek.getTime(), ms);
-    const py = pct(sYear(n).getTime(),      sNextYear(n).getTime(),  ms);
-    const pm = pct(sMonth(n).getTime(),     sNextMonth(n).getTime(), ms);
-    const pd = pct(sDay(n).getTime(),       sDay(n).getTime() + 86400000, ms);
+    // Día, mes, año
+    const dS = at(y, mo, d),  dE = at(y, mo, d + 1), dR = at(y, mo, d, 21);   // 21:00
+    const mS = at(y, mo, 1),  mE = at(y, mo + 1, 1), mR = at(y, mo, 25);      // día 25
+    const yS = at(y, 0, 1),   yE = at(y + 1, 0, 1),  yR = at(y, 10, 30);      // 30 de noviembre
 
-    el.yearFill.style.width  = (py * 100).toFixed(2) + '%';
-    el.monthFill.style.width = (pm * 100).toFixed(2) + '%';
-    el.dayFill.style.width   = (pd * 100).toFixed(2) + '%';
-    el.weekFill.style.width  = (pw * 100).toFixed(2) + '%';
+    const pw = pct(wS, wE, ms);
+    const pd = pct(dS, dE, ms);
+    const pm = pct(mS, mE, ms);
+    const py = pct(yS, yE, ms);
+
+    setFill(el.yearFill, py);
+    setFill(el.monthFill, pm);
+    setFill(el.dayFill, pd);
+    setFill(el.weekFill, pw);
 
     el.yearPct.textContent  = fmt(py) + ' del año';
     el.monthPct.textContent = fmt(pm) + ' del mes';
@@ -145,11 +160,10 @@
 
     updateLife(ms);
 
-    const daysInMonth = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate();
-    el.dayRedLine.style.left   = ((22 / 24) * 100) + '%';
-    el.weekRedLine.style.left  = ((6 / 7) * 100) + '%';
-    el.monthRedLine.style.left = ((24 / daysInMonth) * 100) + '%';
-    el.yearRedLine.style.left  = ((11 / 12) * 100) + '%';
+    el.dayRedLine.style.left   = (pct(dS, dE, dR) * 100).toFixed(3) + '%';
+    el.weekRedLine.style.left  = (pct(wS, wE, wR) * 100).toFixed(3) + '%';
+    el.monthRedLine.style.left = (pct(mS, mE, mR) * 100).toFixed(3) + '%';
+    el.yearRedLine.style.left  = (pct(yS, yE, yR) * 100).toFixed(3) + '%';
 
     setTimeout(tick, 1000 - n.getMilliseconds());
   }
