@@ -501,7 +501,8 @@
 
     el.monthRedLine.style.left = (24 / daysInMonth * 100).toFixed(2) + '%';
 
-    el.yearRedLine.style.left  = (11 / 12 * 100).toFixed(2) + '%';
+var yR = new Date(n.getFullYear(), 10, 30).getTime();
+el.yearRedLine.style.left  = (pct(sYear, sNextYear, yR) * 100).toFixed(2) + '%';
 
 
     if (firstTick) { document.body.classList.add('loaded'); firstTick = false; }
